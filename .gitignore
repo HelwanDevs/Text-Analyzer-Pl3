@@ -1,0 +1,93 @@
+# .NET Build Outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+publish/
+
+
+# Visual Studio
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+
+# Visual Studio Code
+
+.vscode/
+.history/
+
+
+# JetBrains Rider
+
+.idea/
+*.sln.iml
+
+
+# F# and .NET Temporary Files
+
+*.fsproj.user
+*.tmp
+*.cache
+*.bak
+*.pdb
+*.ilk
+*.binlog
+
+
+# NuGet Packages
+
+[Pp]ackages/
+*.nupkg
+*.snupkg
+.nuget/packages/
+
+
+# Test Results and Coverage
+
+[Tt]est[Rr]esults/
+coverage/
+coverage.*
+*.trx
+*.coverage
+*.coveragexml
+
+
+# Logs
+
+[Ll]ogs/
+*.log
+
+
+# Environment and Secrets
+
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.publishsettings
+*.pubxml.user
+
+
+# Operating System Files
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+
+# ReSharper
+
+_ReSharper*/
+*.DotSettings.user
+.fake
