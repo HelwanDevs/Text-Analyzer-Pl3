@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-
+    <Compile Include="Service/ParagraphAnalysis.fs" />
     <Compile Include="Program.fs" />
     
   </ItemGroup>
