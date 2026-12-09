@@ -1,4 +1,4 @@
-﻿open Test_Analyzer.Service.SentenceAnalysis
+﻿open Test_Analyzer.Services.SentenceAnalysis
 
 [<EntryPoint>]
 let main argv =
