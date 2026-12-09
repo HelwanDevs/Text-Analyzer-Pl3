@@ -8,9 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-
+    <Compile Include="Services\WordAnalysis.fs" />
     <Compile Include="Program.fs" />
-    
   </ItemGroup>
 
 </Project>
