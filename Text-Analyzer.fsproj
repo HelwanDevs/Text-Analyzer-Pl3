@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Include="Service/ParagraphAnalysis.fs" />
+    <Compile Include="Service/SentenceAnalysis.fs" />
     <Compile Include="Program.fs" />
     
   </ItemGroup>

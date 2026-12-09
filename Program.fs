@@ -1,33 +1,36 @@
-﻿open Text_Analyzer.Services.ParagraphAnalysis
+﻿open Test_Analyzer.Service.SentenceAnalysis
 
 [<EntryPoint>]
 let main argv =
 
     let testCases = [
-        ("Hello world.", 1)
-        ("Hello\nWorld", 1)
-        ("First.\n\nSecond.", 2)
-        ("First.\n\nSecond.\n\nThird.", 3)
-        ("", 0)
-        ("   ", 0)
-        (null, 0)
-        ("First.\r\n\r\nSecond.", 2)
-        ("First.\rSecond.", 1)
-        ("First.\n \t\nSecond.", 2)
-        ("\n\nFirst paragraph.\n\n", 1)
+        ("Hello. World!", ["Hello"; "World"])
+        ("Dr. Ahmed arrived.", ["Dr. Ahmed arrived."])
+        ("Mr. Smith is here. Welcome!", ["Mr. Smith is here"; "Welcome"])
+        ("What?! Really!", ["What"; "Really"])
+        ("Wait... What happened?", ["Wait"; "What happened"])
+        ("The price is 3.14 dollars.", ["The price is 3.14 dollars."])
+        ("For example, e.g. this works.", ["For example, e.g. this works."])
+        ("", [])
+        ("   ", [])
     ]
 
     for input, expected in testCases do
-        let actual = paragraphCount input
+
+        let actual = sentences input |> Seq.toList
+        let actualCount = sentenceCount input
+        let expectedCount = List.length expected
 
         printfn "Input: %A" input
-        printfn "Expected: %d | Actual: %d" expected actual
+        printfn "Expected sentences: %A" expected
+        printfn "Actual sentences:   %A" actual
+        printfn "Expected count: %d | Actual count: %d" expectedCount actualCount
 
-        if actual = expected then
+        if actual = expected && actualCount = expectedCount then
             printfn "Result: PASS"
         else
             printfn "Result: FAIL"
 
-        printfn "-----------------------------"
+        printfn "----------------------------------------"
 
     0
