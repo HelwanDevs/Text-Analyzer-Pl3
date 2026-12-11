@@ -49,15 +49,11 @@ let main argv =
         Padding = Padding(10)
     )
 
-    let columns=[ "Metric"; "Value" ]
+    let card, updateResults = ResultsCard ()
 
-    let initRows : obj array list = [
-        [| box "Word Count"; box "1" |]
-        [| box "Sentence Count"; box "22" |]
-        [| box "Paragraph Count"; box "333" |]
-    ]
+    form.Controls.Add(card)
 
-    form.Controls.Add(ResultsCard ())
+    updateResults 142 820 8 4.8 "blablsbakjsasda" "a" 17.8 "meh" [ ("nananan", 12); ("five", 5) ]
     
     Application.Run(form)
     0
