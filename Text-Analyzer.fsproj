@@ -12,6 +12,11 @@
     <Compile Include="Services\ParagraphAnalysis.fs" />
     <Compile Include="Services\SentenceAnalysis.fs" />
     
+     <Compile Include="UI\Colors.fs" />
+
+    <Compile Include="UI\Components\Button.fs" />
+    <Compile Include="UI\Components\CardPanel.fs" />
+    <Compile Include="UI\Components\TextBox.fs" />
     
     
     <Compile Include="Program.fs" />
