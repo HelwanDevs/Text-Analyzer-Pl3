@@ -4,7 +4,7 @@ open System.Windows.Forms
 open Text_Analyzer.UI.Colors
 open Text_Analyzer.UI.Results
 
-
+open System.Drawing
 
 let ResultsCard () =
     let card =
@@ -14,11 +14,14 @@ let ResultsCard () =
             RowCount = 2,
             BackColor = cardBg,
             Padding = Padding(20),
+            Margin = Padding(0),
             BorderStyle = BorderStyle.FixedSingle
         )
 
     card.RowStyles.Add(RowStyle(SizeType.Absolute, 30.0f)) |> ignore
     card.RowStyles.Add(RowStyle(SizeType.Percent, 100.0f)) |> ignore
+
+    card.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 100.0f)) |> ignore
 
     let title =
         new Label(Text = "Analysis Results", ForeColor = textPrimary, Dock = DockStyle.Fill)

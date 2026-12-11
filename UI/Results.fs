@@ -32,9 +32,12 @@ let rec addColumns columns (table: DataGridView) =
 let ResultsTable (columns: string list) (initRows: obj array list) =
     let resultTable = new DataGridView(
         Dock = DockStyle.Fill,
+        Margin = Padding(0),
         BackgroundColor = cardBg,
         GridColor = borderSubtle,
         BorderStyle = BorderStyle.FixedSingle,
+        CellBorderStyle = DataGridViewCellBorderStyle.Single,
+        ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single,
         EnableHeadersVisualStyles = false,
         RowHeadersVisible = false,
         AllowUserToAddRows = false,
@@ -44,25 +47,25 @@ let ResultsTable (columns: string list) (initRows: obj array list) =
         MultiSelect = false,
         SelectionMode = DataGridViewSelectionMode.FullRowSelect,
         AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+        ScrollBars = ScrollBars.Vertical,
         ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
-        ColumnHeadersHeight = 40
-    )
-
-    resultTable.DefaultCellStyle <- new DataGridViewCellStyle(
-        BackColor = cardBg,
-        ForeColor = textPrimary,
-        SelectionBackColor = selectionColor,
-        SelectionForeColor = textPrimary,
-        Font = new Font("Segoe UI", 9.0f),
-        Padding = Padding(12, 0, 0, 0)
-    )
-
-    resultTable.ColumnHeadersDefaultCellStyle <- new DataGridViewCellStyle(
-        BackColor = tableHeaderBg,
-        ForeColor = textPrimary,
-        SelectionBackColor = tableHeaderBg,
-        Font = new Font("Segoe UI", 9.0f, FontStyle.Bold),
-        Padding = Padding(12, 0, 0, 0)
+        ColumnHeadersHeight = 40,
+        DefaultCellStyle = new DataGridViewCellStyle(
+            BackColor = cardBg,
+            ForeColor = textPrimary,
+            SelectionBackColor = selectionColor,
+            SelectionForeColor = textPrimary,
+            Font = new Font("Segoe UI", 9.0f),
+            Padding = Padding(14, 0, 0, 0)
+        ),
+        ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle(
+            BackColor = tableHeaderBg,
+            ForeColor = textPrimary,
+            SelectionBackColor = tableHeaderBg,
+            SelectionForeColor = textPrimary,
+            Font = new Font("Segoe UI", 9.0f, FontStyle.Bold),
+            Padding = Padding(14, 0, 0, 0)
+        )
     )
 
     resultTable.RowTemplate.Height <- 36
