@@ -12,6 +12,7 @@
     <Compile Include="Services\ParagraphAnalysis.fs" />
     <Compile Include="Services\SentenceAnalysis.fs" />
     <Compile Include="Services\ReadabilityAnalysis.fs" />
+    <Compile Include="Services\TextAnalysisService.fs" />
     
      <Compile Include="UI\Colors.fs" />
 
