@@ -1,4 +1,4 @@
-module Text_Analyzer.UI.Results
+module Text_Analyzer.UI.ResultsTable
 
 
 open System.Drawing

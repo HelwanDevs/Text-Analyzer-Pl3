@@ -2,7 +2,7 @@ module Text_Analyzer.UI.ResultsCard
 
 open System.Windows.Forms
 open Text_Analyzer.UI.Colors
-open Text_Analyzer.UI.Results
+open Text_Analyzer.UI.ResultsTable
 
 open System.Drawing
 

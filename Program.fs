@@ -3,7 +3,6 @@
 open System
 open System.Windows.Forms
 open System.Drawing
-open Text_Analyzer.UI.Results
 open Text_Analyzer.UI.ResultsCard
 
 [<STAThread>]
