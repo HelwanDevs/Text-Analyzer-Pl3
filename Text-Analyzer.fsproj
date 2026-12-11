@@ -22,6 +22,8 @@
     <Compile Include="UI\ResultsTable.fs"/>
     <Compile Include="UI\ResultsCard.fs" />
     
+    <Compile Include="UI\InputActions.fs" />
+    <Compile Include="UI\InputPanel.fs" />
     
     <Compile Include="Program.fs" />
   </ItemGroup>

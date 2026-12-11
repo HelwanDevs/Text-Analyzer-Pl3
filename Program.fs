@@ -1,4 +1,8 @@
-﻿open Text_Analyzer.Services.SentenceAnalysis
+﻿open System
+open System.Windows.Forms
+open System.Drawing
+open Text_Analyzer.UI.InputPanel
+open Text_Analyzer.Services.SentenceAnalysis
 
 open System
 open System.Windows.Forms
@@ -7,7 +11,10 @@ open Text_Analyzer.UI.ResultsCard
 
 [<STAThread>]
 [<EntryPoint>]
+[<STAThread>]
 let main argv =
+    Application.EnableVisualStyles()
+    Application.SetCompatibleTextRenderingDefault(false)
 
     // let testCases = [
     //     ("Hello. World!", ["Hello"; "World"])
@@ -55,4 +62,23 @@ let main argv =
     updateResults 142 820 8 4.8 "blablsbakjsasda" "a" 17.8 "meh" [ ("nananan", 12); ("five", 5) ]
     
     Application.Run(form)
+    0
+
+//Input Panel Test
+    // use form = new Form(
+    //     Text = "Text Analyzer",
+    //     Size = Size(900, 650),
+    //     StartPosition = FormStartPosition.CenterScreen
+    // )
+
+    // let panel = InputPanel(fun text ->
+    //     MessageBox.Show(sprintf "Analyzed text: %s" text) |> ignore
+    // )
+
+    // panel.Dock <- DockStyle.Fill
+
+    // form.Controls.Add(panel)
+
+    // Application.Run(form)
+
     0
