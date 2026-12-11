@@ -1,7 +1,7 @@
 
 // Extract sentences from a given text.
 
-module Test_Analyzer.Services.SentenceAnalysis
+module Text_Analyzer.Services.SentenceAnalysis
 
 open System
 open System.Text.RegularExpressions

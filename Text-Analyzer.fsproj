@@ -19,7 +19,8 @@
     <Compile Include="UI\Components\Button.fs" />
     <Compile Include="UI\Components\CardPanel.fs" />
     <Compile Include="UI\Components\TextBox.fs" />
-    
+    <Compile Include="UI\InputActions.fs" />
+    <Compile Include="UI\InputPanel.fs" />
     
     <Compile Include="Program.fs" />
   </ItemGroup>
