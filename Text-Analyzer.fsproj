@@ -14,11 +14,12 @@
     <Compile Include="Services\ReadabilityAnalysis.fs" />
     <Compile Include="Services\TextAnalysisService.fs" />
     
-     <Compile Include="UI\Colors.fs" />
+    <Compile Include="UI\Colors.fs" />
 
     <Compile Include="UI\Components\Button.fs" />
     <Compile Include="UI\Components\CardPanel.fs" />
     <Compile Include="UI\Components\TextBox.fs" />
+    <Compile Include="UI\Results.fs"/>
     
     
     <Compile Include="Program.fs" />

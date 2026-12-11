@@ -1,0 +1,1 @@
+module Text_Analyzer.UI.Components.Results
