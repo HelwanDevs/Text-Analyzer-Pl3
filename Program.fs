@@ -3,7 +3,7 @@
 open System
 open System.Windows.Forms
 open System.Drawing
-
+open Text_Analyzer.UI.Results
 
 [<STAThread>]
 [<EntryPoint>]
@@ -48,6 +48,7 @@ let main argv =
         Padding = Padding(10)
     )
 
-
+    let table = Results()
+    form.Controls.Add(table)
     Application.Run(form)
     0
