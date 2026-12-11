@@ -48,7 +48,11 @@ let main argv =
         Padding = Padding(10)
     )
 
-    let table = Results()
+    let table = ResultsTable [ "Metric"; "Value" ]
+    table.Rows.Add("Word Count", "1") |> ignore
+    table.Rows.Add("Sentence Count", "22") |> ignore
+    table.Rows.Add("Paragraph Count", "333") |> ignore
     form.Controls.Add(table)
+    
     Application.Run(form)
     0
