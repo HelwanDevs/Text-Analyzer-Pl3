@@ -20,6 +20,7 @@
     <Compile Include="UI\Components\CardPanel.fs" />
     <Compile Include="UI\Components\TextBox.fs" />
     <Compile Include="UI\Results.fs"/>
+    <Compile Include="UI\ResultsCard.fs" />
     
     
     <Compile Include="Program.fs" />

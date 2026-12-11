@@ -4,6 +4,7 @@ open System
 open System.Windows.Forms
 open System.Drawing
 open Text_Analyzer.UI.Results
+open Text_Analyzer.UI.ResultsCard
 
 [<STAThread>]
 [<EntryPoint>]
@@ -56,9 +57,7 @@ let main argv =
         [| box "Paragraph Count"; box "333" |]
     ]
 
-    let table = ResultsTable columns initRows
-
-    form.Controls.Add(table)
+    form.Controls.Add(ResultsCard ())
     
     Application.Run(form)
     0
