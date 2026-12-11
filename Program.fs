@@ -1,36 +1,29 @@
-﻿open Text_Analyzer.Services.SentenceAnalysis
+open System
+open System.Windows.Forms
+open System.Drawing
+open Text_Analyzer.UI.InputPanel
+open Text_Analyzer.Services.SentenceAnalysis
 
 [<EntryPoint>]
+[<STAThread>]
 let main argv =
+    Application.EnableVisualStyles()
+    Application.SetCompatibleTextRenderingDefault(false)
 
-    let testCases = [
-        ("Hello. World!", ["Hello"; "World"])
-        ("Dr. Ahmed arrived.", ["Dr. Ahmed arrived."])
-        ("Mr. Smith is here. Welcome!", ["Mr. Smith is here"; "Welcome"])
-        ("What?! Really!", ["What"; "Really"])
-        ("Wait... What happened?", ["Wait"; "What happened"])
-        ("The price is 3.14 dollars.", ["The price is 3.14 dollars."])
-        ("For example, e.g. this works.", ["For example, e.g. this works."])
-        ("", [])
-        ("   ", [])
-    ]
+    use form = new Form(
+        Text = "Text Analyzer",
+        Size = Size(900, 650),
+        StartPosition = FormStartPosition.CenterScreen
+    )
 
-    for input, expected in testCases do
+    let panel = InputPanel(fun text ->
+        MessageBox.Show(sprintf "Analyzed text: %s" text) |> ignore
+    )
 
-        let actual = sentences input |> Seq.toList
-        let actualCount = sentenceCount input
-        let expectedCount = List.length expected
+    panel.Dock <- DockStyle.Fill
 
-        printfn "Input: %A" input
-        printfn "Expected sentences: %A" expected
-        printfn "Actual sentences:   %A" actual
-        printfn "Expected count: %d | Actual count: %d" expectedCount actualCount
+    form.Controls.Add(panel)
 
-        if actual = expected && actualCount = expectedCount then
-            printfn "Result: PASS"
-        else
-            printfn "Result: FAIL"
-
-        printfn "----------------------------------------"
+    Application.Run(form)
 
     0
