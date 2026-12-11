@@ -2,6 +2,7 @@ open System
 open System.Windows.Forms
 open System.Drawing
 open Text_Analyzer.UI.InputPanel
+open Text_Analyzer.Services.SentenceAnalysis
 
 [<EntryPoint>]
 [<STAThread>]
