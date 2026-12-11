@@ -48,10 +48,16 @@ let main argv =
         Padding = Padding(10)
     )
 
-    let table = ResultsTable [ "Metric"; "Value" ]
-    table.Rows.Add("Word Count", "1") |> ignore
-    table.Rows.Add("Sentence Count", "22") |> ignore
-    table.Rows.Add("Paragraph Count", "333") |> ignore
+    let columns=[ "Metric"; "Value" ]
+
+    let initRows : obj array list = [
+        [| box "Word Count"; box "1" |]
+        [| box "Sentence Count"; box "22" |]
+        [| box "Paragraph Count"; box "333" |]
+    ]
+
+    let table = ResultsTable columns initRows
+
     form.Controls.Add(table)
     
     Application.Run(form)

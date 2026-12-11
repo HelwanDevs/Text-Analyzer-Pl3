@@ -4,19 +4,46 @@ module Text_Analyzer.UI.Results
 open System.Drawing
 open System.Windows.Forms
 
-let ResultsTable (columns: string list) =
-    let grid = new DataGridView(
+
+let rec addRows (rows: obj array list) (table: DataGridView) =
+    match rows with
+    | [] -> ()
+    | row :: rest ->
+        table.Rows.Add(row) |> ignore
+        addRows rest table
+
+
+
+let rec addColumns columns (table: DataGridView) =
+    match columns with
+    | [] -> ()
+    | name :: rest ->
+        table.Columns.Add(new DataGridViewTextBoxColumn(
+            Name = name,
+            HeaderText = name,
+            SortMode = DataGridViewColumnSortMode.NotSortable
+        )) |> ignore
+        addColumns rest table
+
+
+
+
+let ResultsTable columns initRows =
+    let resultTable = new DataGridView(
         Dock = DockStyle.Fill,
-        ReadOnly = true,
+        RowHeadersVisible = false,
         AllowUserToAddRows = false,
         AllowUserToDeleteRows = false,
         AllowUserToResizeRows = false,
-        RowHeadersVisible = false,
+        ReadOnly = true,
+        MultiSelect = false,
         SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+        ScrollBars = ScrollBars.Vertical
     )
 
-    for col in columns do
-        grid.Columns.Add(col, col) |> ignore
+    addColumns columns resultTable
+    addRows initRows resultTable
 
-    grid
+    resultTable
+
