@@ -11,11 +11,9 @@ open Text_Analyzer.UI.ResultsCard
 
 [<STAThread>]
 [<EntryPoint>]
-[<STAThread>]
 let main argv =
-    Application.EnableVisualStyles()
-    Application.SetCompatibleTextRenderingDefault(false)
 
+// SERVICES TEST
     // let testCases = [
     //     ("Hello. World!", ["Hello"; "World"])
     //     ("Dr. Ahmed arrived.", ["Dr. Ahmed arrived."])
@@ -45,26 +43,32 @@ let main argv =
     //         printfn "Result: FAIL"
 
     //     printfn "----------------------------------------"
-    Application.EnableVisualStyles()
-    Application.SetCompatibleTextRenderingDefault(false)
 
-    let form = new Form(
-        Text = "Text Analyzer - Results Table Test",
-        Size = Size(800, 500),
-        StartPosition = FormStartPosition.CenterScreen,
-        Padding = Padding(10)
-    )
 
-    let card, updateResults = ResultsCard ()
 
-    form.Controls.Add(card)
 
-    updateResults 142 820 8 4.8 "blablsbakjsasda" "a" 17.8 "meh" [ ("nananan", 12); ("five", 5) ]
+//RESULTS TABLE TEST
+
+    // Application.EnableVisualStyles()
+    // Application.SetCompatibleTextRenderingDefault(false)
+
+    // let form = new Form(
+    //     Text = "Text Analyzer - Results Table Test",
+    //     Size = Size(800, 500),
+    //     StartPosition = FormStartPosition.CenterScreen,
+    //     Padding = Padding(10)
+    // )
+
+    // let card, updateResults = ResultsCard ()
+
+    // form.Controls.Add(card)
+
+    // updateResults 142 820 8 4.8 "blablsbakjsasda" "a" 17.8 "meh" [ ("nananan", 12); ("five", 5) ]
     
-    Application.Run(form)
-    0
+    // Application.Run(form)
+    
 
-//Input Panel Test
+// INPUT PANEL TEST
     // use form = new Form(
     //     Text = "Text Analyzer",
     //     Size = Size(900, 650),
